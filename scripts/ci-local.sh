@@ -7,5 +7,6 @@ cd "$(dirname "$0")/.."
 npm ci --no-audit --no-fund
 npm run lint
 npx tsc --noEmit -p .
+npm test
 npm run build
 echo "ci-local: all steps passed"

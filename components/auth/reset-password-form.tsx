@@ -6,6 +6,8 @@ import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { apiErrorMessage } from './auth-error';
+import { NewPasswordFields } from './new-password-fields';
+import { PASSWORD_LABELS } from './password-labels';
 import { PasswordHints, passwordMeetsPolicy } from './password-hints';
 
 export function ResetPasswordForm() {
@@ -74,32 +76,16 @@ export function ResetPasswordForm() {
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <label className="block">
-        <span className="block text-xs font-medium text-ink-300 mb-1.5">New password</span>
-        <input
-          type="password"
-          autoComplete="new-password"
-          autoFocus
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-md border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[15px] text-ink-100 placeholder:text-ink-500 focus:outline-none focus:border-white/30 focus:bg-white/[0.05] ring-focus"
-          placeholder="••••••••••••"
-        />
-      </label>
-      <PasswordHints value={password} />
-      <label className="block">
-        <span className="block text-xs font-medium text-ink-300 mb-1.5">Confirm new password</span>
-        <input
-          type="password"
-          autoComplete="new-password"
-          required
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          className="w-full rounded-md border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[15px] text-ink-100 placeholder:text-ink-500 focus:outline-none focus:border-white/30 focus:bg-white/[0.05] ring-focus"
-          placeholder="••••••••••••"
-        />
-      </label>
+      <NewPasswordFields
+        password={password}
+        confirm={confirm}
+        onPasswordChange={setPassword}
+        onConfirmChange={setConfirm}
+        autoFocus
+        labels={PASSWORD_LABELS}
+      >
+        <PasswordHints value={password} />
+      </NewPasswordFields>
       {confirm.length > 0 && confirm !== password && (
         <p className="text-[11px] text-amber-300">Passwords do not match yet.</p>
       )}
